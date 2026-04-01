@@ -1,0 +1,28 @@
+name = "bizmote-accounting"
+main = "src/index.ts"
+compatibility_date = "2024-12-30"
+
+# Cron Triggers
+# Job 1: 月初第1営業日 朝9:00 JST (= 0:00 UTC) - 毎月1-3日の0:00 UTCに起動し、第1営業日判定はコード側で行う
+# Job 2: 10分おきにポーリング（承認検知 → freee請求書作成）
+[triggers]
+crons = ["0 0 1-3 * *", "*/10 * * * *"]
+
+# D1 Database (freee OAuthトークン管理)
+[[d1_databases]]
+binding = "DB"
+database_name = "accounting-db"
+database_id = "placeholder-replace-after-creation"
+
+# 環境変数（非機密）
+[vars]
+FREEE_COMPANY_ID = "10677473"
+FREEE_CLIENT_ID = "659280508374526"
+FREEE_TEMPLATE_ID = "1525088"
+NOTION_DB_ID = "d96c41b8-e629-48ee-a7c4-052b24f00357"
+NOTION_DATA_SOURCE_ID = "7831e684-f41c-4da3-8e21-866f14a22008"
+
+# 機密情報は wrangler secret put で設定
+# FREEE_CLIENT_SECRET
+# NOTION_API_KEY
+# SLACK_WEBHOOK_URL

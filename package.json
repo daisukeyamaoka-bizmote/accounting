@@ -1,0 +1,17 @@
+{
+  "name": "bizmote-accounting",
+  "version": "1.0.0",
+  "private": true,
+  "description": "bizmote月次請求業務自動化 - Cloudflare Workers",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute accounting-db --local --file=./schema.sql",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241230.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.99.0"
+  }
+}
